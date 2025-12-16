@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гончарная Мастерская | Керамика ручной работы</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2B48C;
+            --accent: #A0522D;
+            --light: #F5F5DC;
+            --dark: #3E2723;
+            --text: #333333;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary);
+        }
+        
+        /* About Section */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        /* Products Section */
+        .products {
+            background-color: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        /* Workshops Section */
+        .workshops {
+            background-color: var(--light);
+        }
+        
+        .workshop-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .workshop-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .workshop-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .workshop-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .workshop-info {
+            padding: 1.5rem;
+        }
+        
+        .workshop-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .workshop-date {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Cart Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: 1px solid #ddd;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .cart-total {
+            margin-top: 1.5rem;
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-hands"></i>
+                        Гончарная Мастерская
+                    </div>
+                    <button class="mobile-menu-btn" @click="toggleMobileMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <nav>
+                        <ul :class="{ show: mobileMenuOpen }">
+                            <li><a href="#about" @click="closeMobileMenu">О нас</a></li>
+                            <li><a href="#products" @click="closeMobileMenu">Товары</a></li>
+                            <li><a href="#workshops" @click="closeMobileMenu">Мастер-классы</a></li>
+                            <li><a href="#gallery" @click="closeMobileMenu">Галерея</a></li>
+                            <li><a href="#contact" @click="closeMobileMenu">Контакты</a></li>
+                            <li>
+                                <a href="#" @click.prevent="openCart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Корзина ({{ cartItems.length }})
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Керамика ручной работы</h1>
+                <p>Создаем уникальные изделия из глины, которые наполнят ваш дом теплом и уютом. Присоединяйтесь к нашим мастер-классам и откройте для себя мир керамики.</p>
+                <a href="#workshops" class="btn">Записаться на мастер-класс</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">О нашей мастерской</h2>
+                <div class="about-content">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1585478259613-35ed7c9d1d74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Мастерская керамики">
+                    </div>
+                    <div class="about-text">
+                        <p>Наша мастерская была основана в 2015 году с целью возрождения традиций ручной работы с глиной. Мы верим, что каждое изделие должно нести в себе частичку души мастера и создавать особую атмосферу в доме.</p>
+                        <p>Мы используем только натуральные материалы и экологически чистые глазури. Все наши изделия проходят двойной обжиг при высоких температурах, что гарантирует их прочность и долговечность.</p>
+                        <p>Помимо создания собственной продукции, мы проводим мастер-классы для всех желающих научиться искусству керамики. Наши опытные мастера помогут вам освоить базовые техники и создать свое первое уникальное изделие.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="section products">
+            <div class="container">
+                <h2 class="section-title">Наши изделия</h2>
+                <div class="products-grid">
+                    <div class="product-card" v-for="product in products" :key="product.id">
+                        <div class="product-image">
+                            <img :src="product.image" :alt="product.name">
+                        </div>
+                        <div class="product-info">
+                            <h3>{{ product.name }}</h3>
+                            <p>{{ product.description }}</p>
+                            <div class="product-price">{{ product.price }} руб.</div>
+                            <button class="btn" @click="addToCart(product)">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshops Section -->
+        <section id="workshops" class="section workshops">
+            <div class="container">
+                <h2 class="section-title">Мастер-классы</h2>
+                <div class="workshop-cards">
+                    <div class="workshop-card" v-for="workshop in workshops" :key="workshop.id">
+                        <div class="workshop-image">
+                            <img :src="workshop.image" :alt="workshop.title">
+                        </div>
+                        <div class="workshop-info">
+                            <h3>{{ workshop.title }}</h3>
+                            <p>{{ workshop.description }}</p>
+                            <div class="workshop-date">{{ workshop.date }}</div>
+                            <div class="workshop-price">{{ workshop.price }} руб.</div>
+                            <button class="btn" @click="bookWorkshop(workshop)">Записаться</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title">Галерея работ</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item" v-for="(image, index) in gallery" :key="index">
+                        <img :src="image" :alt="'Керамическое изделие ' + (index + 1)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <h2 class="section-title">Контакты</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Наши контакты</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Гончарная, д. 15</p>
+                        <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> info@ceramicstudio.ru</p>
+                        <p><i class="fas fa-clock"></i> Пн-Пт: 10:00-20:00, Сб-Вс: 11:00-18:00</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-vk"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Оставить заявку</h3>
+                        <form @submit.prevent="submitForm">
+                            <div class="form-group">
+                                <label for="name">Имя</label>
+                                <input type="text" id="name" class="form-control" v-model="form.name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон</label>
+                                <input type="tel" id="phone" class="form-control" v-model="form.phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" v-model="form.email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Сообщение</label>
+                                <textarea id="message" class="form-control" v-model="form.message"></textarea>
+                            </div>
+                            <button type="submit" class="btn">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>Мастерская керамики</h3>
+                        <p>Создаем уникальные изделия из глины с 2015 года. Присоединяйтесь к нашему творческому сообществу!</p>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Быстрые ссылки</h3>
+                        <ul>
+                            <li><a href="#about">О нас</a></li>
+                            <li><a href="#products">Товары</a></li>
+                            <li><a href="#workshops">Мастер-классы</a></li>
+                            <li><a href="#gallery">Галерея</a></li>
+                            <li><a href="#contact">Контакты</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Контакты</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Гончарная, д. 15</li>
+                            <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                            <li><i class="fas fa-envelope"></i> info@ceramicstudio.ru</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 Гончарная Мастерская. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Cart Modal -->
+        <div class="modal-overlay" v-if="showCart">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2>Корзина</h2>
+                    <button class="close-btn" @click="closeCart">&times;</button>
+                </div>
+                <div v-if="cartItems.length > 0">
+                    <div class="cart-item" v-for="item in cartItems" :key="item.id">
+                        <div class="cart-item-image">
+                            <img :src="item.image" :alt="item.name">
+                        </div>
+                        <div class="cart-item-details">
+                            <h3>{{ item.name }}</h3>
+                            <p>{{ item.price }} руб.</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button class="quantity-btn" @click="decreaseQuantity(item)">-</button>
+                            <span>{{ item.quantity }}</span>
+                            <button class="quantity-btn" @click="increaseQuantity(item)">+</button>
+                            <button class="btn" @click="removeFromCart(item)">Удалить</button>
+                        </div>
+                    </div>
+                    <div class="cart-total">
+                        Итого: {{ cartTotal }} руб.
+                    </div>
+                    <button class="btn" style="width: 100%; margin-top: 1rem;">Оформить заказ</button>
+                </div>
+                <div class="empty-cart" v-else>
+                    <p>Ваша корзина пуста</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+        
+        createApp({
+            setup() {
+                // Mobile menu state
+                const mobileMenuOpen = ref(false);
+                
+                // Toggle mobile menu
+                const toggleMobileMenu = () => {
+                    mobileMenuOpen.value = !mobileMenuOpen.value;
+                };
+                
+                // Close mobile menu
+                const closeMobileMenu = () => {
+                    mobileMenuOpen.value = false;
+                };
+                
+                // Products data
+                const products = ref([
+                    {
+                        id: 1,
+                        name: 'Керамическая кружка',
+                        description: 'Ручная работа, уникальный дизайн',
+                        price: 2500,
+                        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2064&q=80'
+                    },
+                    {
+                        id: 2,
+                        name: 'Тарелка декоративная',
+                        description: 'Идеальна для сервировки',
+                        price: 3200,
+                        image: 'https://images.unsplash.com/photo-1578985545067-53d8cd0deeff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2089&q=80'
+                    },
+                    {
+                        id: 3,
+                        name: 'Ваза для цветов',
+                        description: 'Элегантная форма, ручная роспись',
+                        price: 4800,
+                        image: 'https://images.unsplash.com/photo-1589987607621-6d8ad8d7e5f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80'
+                    },
+                    {
+                        id: 4,
+                        name: 'Набор для чая',
+                        description: 'Чайник и 4 чашки в комплекте',
+                        price: 12500,
+                        image: 'https://images.unsplash.com/photo-1594736797933-d0d69c3b9d58?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80'
+                    }
+                ]);
+                
+                // Workshops data
+                const workshops = ref([
+                    {
+                        id: 1,
+                        title: 'Основы гончарного дела',
+                        description: 'Научитесь работать на гончарном круге и создайте свою первую кружку',
+                        date: '15 октября, 18:00',
+                        price: 3000,
+                        image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80'
+                    },
+                    {
+                        id: 2,
+                        title: 'Роспись по керамике',
+                        description: 'Освойте техники росписи глазурями и создайте уникальный дизайн',
+                        date: '22 октября, 16:00',
+                        price: 2500,
+                        image: 'https://images.unsplash.com/photo-1598669713776-364ce27d78e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'
+                    },
+                    {
+                        id: 3,
+                        title: 'Создание керамических украшений',
+                        description: 'Сделайте уникальные украшения из глины для себя или в подарок',
+                        date: '29 октября, 14:00',
+                        price: 2800,
+                        image: 'https://images.unsplash.com/photo-1618403088895-f0129eb5ec78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'
+                    }
+                ]);
+                
+                // Gallery images
+                const gallery = ref([
+                    'https://images.unsplash.com/photo-1588693381272-758f3c7f2d70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80',
+                    'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+                    'https://images.unsplash.com/photo-1588693381272-758f3c7f2d70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80',
+                    'https://images.unsplash.com/photo-1577985051164-4d13b80d7b76?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2089&q=80',
+                    'https://images.unsplash.com/photo-1588693381272-758f3c7f2d70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80',
+                    'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'
+                ]);
+                
+                // Contact form
+                const form = ref({
+                    name: '',
+                    phone: '',
+                    email: '',
+                    message: ''
+                });
+                
+                // Submit form
+                const submitForm = () => {
+                    alert('Спасибо за вашу заявку! Мы свяжемся с вами в ближайшее время.');
+                    // Reset form
+                    form.value = {
+                        name: '',
+                        phone: '',
+                        email: '',
+                        message: ''
+                    };
+                };
+                
+                // Cart functionality
+                const showCart = ref(false);
+                const cartItems = ref([]);
+                
+                // Open cart
+                const openCart = () => {
+                    showCart.value = true;
+                };
+                
+                // Close cart
+                const closeCart = () => {
+                    showCart.value = false;
+                };
+                
+                // Add to cart
+                const addToCart = (product) => {
+                    const existingItem = cartItems.value.find(item => item.id === product.id);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cartItems.value.push({
+                            ...product,
+                            quantity: 1
+                        });
+                    }
+                    
+                    // Show notification
+                    alert(`${product.name} добавлен в корзину!`);
+                };
+                
+                // Remove from cart
+                const removeFromCart = (item) => {
+                    cartItems.value = cartItems.value.filter(cartItem => cartItem.id !== item.id);
+                };
+                
+                // Increase quantity
+                const increaseQuantity = (item) => {
+                    item.quantity += 1;
+                };
+                
+                // Decrease quantity
+                const decreaseQuantity = (item) => {
+                    if (item.quantity > 1) {
+                        item.quantity -= 1;
+                    } else {
+                        removeFromCart(item);
+                    }
+                };
+                
+                // Calculate cart total
+                const cartTotal = computed(() => {
+                    return cartItems.value.reduce((total, item) => {
+                        return total + (item.price * item.quantity);
+                    }, 0);
+                });
+                
+                // Book workshop
+                const bookWorkshop = (workshop) => {
+                    alert(`Вы записаны на мастер-класс "${workshop.title}"! Мы свяжемся с вами для подтверждения.`);
+                };
+                
+                return {
+                    mobileMenuOpen,
+                    toggleMobileMenu,
+                    closeMobileMenu,
+                    products,
+                    workshops,
+                    gallery,
+                    form,
+                    submitForm,
+                    showCart,
+                    cartItems,
+                    openCart,
+                    closeCart,
+                    addToCart,
+                    removeFromCart,
+                    increaseQuantity,
+                    decreaseQuantity,
+                    cartTotal,
+                    bookWorkshop
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
